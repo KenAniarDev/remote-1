@@ -8,6 +8,17 @@ export default defineConfig(() => {
     build: {
       target: "chrome89",
     },
+    base: "http://localhost:4175/",
+    server: {
+      port: 4175,
+      cors: true,
+      strictPort: true,
+    },
+    preview: {
+      port: 4175,
+      cors: true,
+      strictPort: true,
+    },
     plugins: [
       federation({
         filename: "remoteEntry.js",
