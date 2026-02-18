@@ -99,7 +99,7 @@ const NewPawnModule = () => {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="relative space-y-6">
               {/* Borrower Information */}
               <div className="border-b pb-6">
                 <h3 className="text-lg font-semibold mb-4 text-gray-800">
@@ -290,21 +290,100 @@ const NewPawnModule = () => {
                 )}
               </div>
 
+              <div className="border-b pb-6">
+                <h3 className="text-lg font-semibold mb-4 text-gray-800">
+                  Loan Terms
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">
+                      Loan Amount (₱) *
+                    </label>
+                    <Input
+                      type="number"
+                      name="loanAmount"
+                      placeholder="How much do you need?"
+                      value={formData.loanAmount}
+                      onChange={handleChange}
+                      min="0"
+                      step="100"
+                      required
+                    />
+                    <p className="text-xs text-gray-500 mt-1">
+                      Max: ₱
+                      {Math.min(
+                        parseFloat(formData.estimatedValue) || 0,
+                        100000,
+                      ).toLocaleString()}
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-1">
+                      Duration (months) *
+                    </label>
+                    <select
+                      name="duration"
+                      value={formData.duration}
+                      onChange={handleChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm"
+                    >
+                      <option value="1">1 Month</option>
+                      <option value="2">2 Months</option>
+                      <option value="3">3 Months</option>
+                      <option value="6">6 Months</option>
+                      <option value="12">12 Months</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Summary */}
+                {formData.loanAmount && (
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                    <p className="text-sm text-gray-700 mb-2">
+                      Interest Rate:{" "}
+                      <span className="font-semibold">
+                        {interestRate}% per month
+                      </span>
+                    </p>
+                    <p className="text-sm text-gray-700 mb-2">
+                      Monthly Interest:{" "}
+                      <span className="font-semibold">
+                        ₱
+                        {monthlyInterest.toLocaleString(undefined, {
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
+                    </p>
+                    <p className="text-lg text-gray-900 border-t pt-2 mt-2">
+                      Total Payback Amount:{" "}
+                      <span className="font-bold text-blue-700">
+                        ₱
+                        {totalPayback.toLocaleString(undefined, {
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
+                    </p>
+                  </div>
+                )}
+              </div>
+
               {/* Terms & Conditions */}
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <div className="flex items-start gap-3">
+              <div className="border-b pb-6">
+                <h3 className="text-lg font-semibold mb-4 text-gray-800">
+                  Terms & Conditions
+                </h3>
+                <div className="flex items-center gap-2">
                   <Checkbox
-                    id="terms"
+                    id="termsAccepted"
                     checked={formData.termsAccepted}
                     onCheckedChange={handleCheckboxChange}
                   />
                   <label
-                    htmlFor="terms"
+                    htmlFor="termsAccepted"
                     className="text-sm text-gray-700 cursor-pointer"
                   >
-                    I agree to the terms and conditions. I understand that
-                    failure to repay may result in forfeiture of the pawned
-                    item. *
+                    I agree to the pawn loan terms and conditions
                   </label>
                 </div>
               </div>
