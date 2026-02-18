@@ -1,10 +1,11 @@
-import "./App.css";
-import NewPawn from "./NewPawn";
+import NewPawnModule from "@/modules/new-pawn-module";
+import Wrapper from "./Wrapper";
+
 function App() {
   return (
-    <>
-      <NewPawn />
-    </>
+    <Wrapper>
+      <NewPawnModule />
+    </Wrapper>
   );
 }
 

@@ -2,8 +2,9 @@ import { federation } from "@module-federation/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { dependencies } from "./package.json";
+import path from "path";
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
   return {
     build: {
       target: "chrome89",
@@ -24,9 +25,8 @@ export default defineConfig(() => {
         filename: "remoteEntry.js",
         name: "remote",
         exposes: {
-          "./NewPawn": "./src/NewPawn.tsx",
+          "./NewPawn": "./src/modules/new-pawn-module.tsx",
         },
-        remotes: {},
         shared: {
           react: {
             requiredVersion: dependencies.react,
@@ -37,5 +37,10 @@ export default defineConfig(() => {
       }),
       react(),
     ],
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
+    },
   };
 });
